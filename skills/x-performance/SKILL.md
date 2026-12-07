@@ -29,6 +29,8 @@ Read only the relevant file(s) relative to this SKILL.md; do not load all by def
 - `references/hive-metastore.md`
 - `references/hiveserver2.md`
 - `references/spark-sql.md`
+- `references/kafka.md`
+- `references/rdbms.md`
 - `references/linux-network-jvm.md`
 - `references/ansible.md`
 - `references/terraform-cloud.md`

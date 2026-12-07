@@ -78,6 +78,8 @@ codex --version
 - hive-metastore: HMS 구조, metastore DB, ACID/compaction, 스키마 업그레이드
 - hiveserver2: 인증/doAs, 쿼리 경로, Tez, HA/드레인
 - spark-sql: Spark, Hive, Trino, SQL gateway, correctness
+- kafka: broker/partition/ISR, KRaft, 내구성 설정, consumer lag·rebalance, 파티션 변경 위험
+- rdbms: PostgreSQL/MySQL 구조, vacuum/purge, 락·복제 지연, 온라인 DDL, 업그레이드·엔진 전환
 - linux-network-jvm: OS resource, systemd, network, GC
 - ansible: inventory, role, templates, handlers, idempotence, tests
 - terraform-cloud: providers, state, plan, AWS, cloud safety
