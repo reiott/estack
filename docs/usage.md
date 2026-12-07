@@ -4,12 +4,30 @@ estack 스킬은 Codex CLI용으로 만들어졌습니다. 같은 SKILL.md 형�
 
 ## 1. 설치
 
-설치 방법은 [README의 설치 절](../README.md#1-설치-maclinux)을 따르세요. 같은 이름의 기존 스킬은 덮어쓰지 않습니다.
+설치 방법은 [README의 설치 절](../README.md#1-설치-maclinux)을 따르세요. 같은 이름의 기존 스킬은 덮어쓰지 않습니다. 심볼릭 링크로 설치(방법 A)하면 `git pull`만으로 업데이트됩니다.
 
-Claude Code에서 쓰려면 복사할 곳을 `~/.claude/skills/`로 바꾸면 됩니다. 이때 두 가지가 다릅니다.
+Claude Code에서 쓰려면 설치 경로를 `~/.agents/skills/` 대신 `~/.claude/skills/`로 바꾸면 됩니다. 이때 두 가지가 다릅니다.
 
 - **호출 방식:** `$x-how` 대신 `/x-how`로 부릅니다.
 - **자동 호출:** Claude Code는 `agents/openai.yaml`을 읽지 않습니다. 그래서 명시적으로 부르지 않아도 스킬 설명이 맞으면 자동으로 호출될 수 있습니다.
+
+### Claude Code에서 명시적 호출만 허용하기
+
+Claude Code에서도 Codex처럼 직접 부를 때만 동작하게 하려면, 설치된 각 SKILL.md의 front matter에 `disable-model-invocation: true`를 추가하세요.
+
+저장소 원본에는 이 줄을 넣지 않았습니다. Codex가 모르는 front matter 키를 어떻게 처리하는지 문서화되어 있지 않고, Agent Skills 표준 검증기(claude.ai 업로드 등)는 모르는 키를 거부하기 때문입니다.
+
+이 줄은 **복사 설치(방법 B)** 에만 추가하세요. 심볼릭 링크 설치에 추가하면 클론한 저장소의 파일이 바뀌어 `git pull`에서 충돌이 날 수 있습니다. 아래 명령은 심볼릭 링크로 설치된 스킬은 건너뜁니다.
+
+```bash
+for f in "$HOME"/.claude/skills/x-*/SKILL.md; do
+  [ -L "$(dirname "$f")" ] && { echo "SKIP (symlink): $f"; continue; }
+  grep -q '^disable-model-invocation:' "$f" ||
+    perl -0pi -e 's/\A---\n/---\ndisable-model-invocation: true\n/' "$f"
+done
+```
+
+업데이트하면서 다시 복사하면 이 줄이 사라지므로, 업데이트 후 다시 실행하세요.
 
 ## 2. 기본 호출
 

@@ -11,18 +11,27 @@ Infrastructure · SRE · Platform · Data Engineering · Distributed Systems
 ```bash
 git clone https://github.com/reiott/estack.git
 cd estack
+```
+
+**방법 A: 심볼릭 링크 (권장).** 스킬 폴더를 클론한 저장소에 연결합니다. 이후 클론한 폴더에서 `git pull`만 하면 업데이트됩니다. 클론한 폴더를 옮기거나 지우면 스킬도 동작하지 않습니다.
+
+```bash
 mkdir -p "$HOME/.agents/skills"
-for src in skills/*; do
+for src in "$PWD"/skills/*; do
   [ -f "$src/SKILL.md" ] || continue
   name="${src##*/}"
   dest="$HOME/.agents/skills/$name"
   if [ -e "$dest" ] || [ -L "$dest" ]; then
     printf 'SKIP (existing): %s\n' "$name"
   else
-    cp -R "$src" "$dest" && printf 'Installed: %s\n' "$name"
+    ln -s "$src" "$dest" && printf 'Linked: %s\n' "$name"
   fi
 done
 ```
+
+**방법 B: 복사.** 클론한 폴더와 무관하게 동작하도록 파일을 복사합니다. 방법 A의 루프에서 `ln -s "$src" "$dest" && printf 'Linked: %s\n' "$name"` 줄을 `cp -R "$src" "$dest" && printf 'Installed: %s\n' "$name"`으로 바꿔 실행하세요.
+
+업데이트: 방법 A는 `git pull`이면 끝납니다. 방법 B는 `git pull` 후 설치된 `$HOME/.agents/skills/x-*` 폴더를 지우고 다시 설치해야 합니다. 설치 루프는 이미 있는 스킬을 건너뛰므로, 지우지 않고 다시 실행하면 이전 버전이 그대로 남습니다. 방법 B에서 A로 바꿀 때도 기존 복사본을 먼저 지우세요.
 
 모든 스킬 이름에 `x-` 접두사를 붙여 `build`, `review` 같은 일반적인 이름이나 이전 Hadoop 패키지의 `grill-me`, `in-your-own-words`와 충돌하지 않도록 했습니다. 동일 이름의 기존 스킬은 변경하지 않습니다. 이름을 바꾸려면 디렉터리 및 SKILL.md front matter의 name, 호출 예시를 함께 변경하세요. 기존 `hadoop-*` 스킬은 병존 가능합니다.
 
@@ -35,7 +44,7 @@ find "$HOME/.agents/skills" -name SKILL.md -print
 codex --version
 ```
 
-공식 경로와 스킬 형식 참고: https://developers.openai.com/codex/skills ; https://developers.openai.com/api/reference/cli ; https://developers.openai.com/plugins/build/skills
+공식 경로와 스킬 형식 참고: https://learn.chatgpt.com/docs/build-skills ; https://developers.openai.com/api/reference/cli ; https://developers.openai.com/plugins/build/skills
 
 ## 2. 스킬 목록 및 호출 예시
 
