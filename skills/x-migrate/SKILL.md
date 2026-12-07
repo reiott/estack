@@ -1,10 +1,10 @@
 ---
-name: build
-description: Design or implement reproducible infrastructure and system provisioning using declarative automation, dependency ordering, idempotency, tests
-  and safe rollout.
+name: x-migrate
+description: Plan safe migration, upgrade, cutover or platform replacement; assess compatibility, state and data transfer, coexistence, staged rollout,
+  rollback and acceptance.
 ---
 
-# estack / build
+# estack / x-migrate
 
 ## Operating contract (all estack skills)
 - Follow user scope, repository instructions and organizational access/security policy. Default to explanation, planning and authorized, narrowly scoped local inspection; no edits, deploys, remote commands, live probes, expensive scans or state-changing operations without separate explicit authorization for the relevant scope. Never bypass controls or seek credentials, private keys, tokens, unrestricted environment dumps or sensitive raw data. Do not send internal content to external services. Stop on access denial and ask for sanitized evidence if needed.
@@ -13,13 +13,13 @@ description: Design or implement reproducible infrastructure and system provisio
 - Match response depth to the request. Reply in the user's language (Korean for Korean requests); retain standard technical terms and literal code identifiers. Explain unfamiliar mechanisms, not elementary programming concepts unless asked. Use concrete examples, diagrams or tables only when useful. State assumptions and remaining blockers.
 
 ## Procedure
-1. Establish desired topology, node/service roles, versions, workload, resource sizing inputs, security boundaries, availability and ownership. Identify dependency graph and deployment entry point.
-2. If analyzing existing automation, trace inventory, variables, modules/roles/tasks/templates/handlers, artifacts and service startup; explain effective state and possible ordering/partial-failure issues. Do not edit in analysis mode.
-3. If implementation explicitly requested, propose minimal changes consistent with repo conventions, pinned dependencies, idempotent operations, explicit target selection, failure handling, safe defaults and secret references (never secret values). Separate provisioning from configuration where useful.
-4. Design tests: static syntax/render, disposable container or VM matching required capabilities, second-run idempotence, integration and staged canary. Explain limitations of check mode and container fidelity. Local file edits only within authorized scope; no live deployment by default.
-5. Produce rollout/recovery plan with prerequisites, health gates, stop criteria, ownership and post-build checks; consider re-run after partial failure and backup of stateful data. Report actual vs planned tests separately.
+1. Inventory source/target versions, topology, data/state owners, dependencies, clients, auth, traffic and operational ownership. Define goals, compatibility, downtime, RPO/RTO, acceptance and constraints. Mark unknowns that block cutover.
+2. Compare API/protocol/schema/format/config/auth compatibility, mixed-version behavior and resource capacity. Map data, metadata, permissions, encryption, checkpoints, jobs and downstream consumers; assess transfer rate and delta strategy with measured inputs.
+3. Design phases: prerequisites/backup and restore rehearsal; test/pilot; initial copy or provisioning; incremental synchronization; consistency validation; cutover with explicit write ownership, fencing and client routing; monitoring and decommission after retention/acceptance. Not every migration uses dual writes; analyze duplication and divergence risks.
+4. Specify per-phase entry/exit gates, owner, exact scope, dependency, expected evidence, abort trigger and estimated time only when grounded. Define point of no return and distinguish reversible config rollback from data recovery after new writes. Do not assume rollback is possible.
+5. Validate functional, performance, data and operational readiness; record residual risks and communication/on-call plan. Do not execute migration or alter source/target state without approval.
 ## Output
-Topology, dependency order, implementation or analysis scope, file mapping, test matrix, rollout and recovery. If sizing or environment details are unknown, use assumptions and explicitly avoid fabricated capacities.
+Source/target matrix, migration sequence, compatibility gaps, validation and cutover gates, rollback/recovery table, risk register and open decisions. Flag insufficient evidence explicitly.
 
 ## Optional domain references
 Read only the relevant file(s) relative to this SKILL.md; do not load all by default. These are investigation checklists, not verified facts about the user’s environment or authorization to run commands. For unfamiliar domains, use the same workflow and version-matched authorized evidence.
@@ -33,4 +33,4 @@ Read only the relevant file(s) relative to this SKILL.md; do not load all by def
 - `references/observability-data.md`
 
 ## Example request
-`$build Analyze an existing Ansible repository for cluster build; no changes.`
+`$x-migrate Plan Cloudera-to-OSS NameNode/DataNode migration with ongoing writes.`

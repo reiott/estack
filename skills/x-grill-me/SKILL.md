@@ -1,10 +1,10 @@
 ---
-name: grill-me
+name: x-grill-me
 description: Interactively challenge a plan or design to uncover missing requirements, assumptions, dependencies and trade-offs; ask one high-leverage question
   at a time with options and a recommendation.
 ---
 
-# estack / grill-me
+# estack / x-grill-me
 
 ## Operating contract (all estack skills)
 - Follow user scope, repository instructions and organizational access/security policy. Default to explanation, planning and authorized, narrowly scoped local inspection; no edits, deploys, remote commands, live probes, expensive scans or state-changing operations without separate explicit authorization for the relevant scope. Never bypass controls or seek credentials, private keys, tokens, unrestricted environment dumps or sensitive raw data. Do not send internal content to external services. Stop on access denial and ask for sanitized evidence if needed.
@@ -22,4 +22,4 @@ description: Interactively challenge a plan or design to uncover missing require
 Question; why it matters; options with trade-offs; recommendation/assumption. Final output: decision log and unresolved items. No need to force all checklist topics when not relevant.
 
 ## Example request
-`$grill-me Grill me on a zero-downtime storage migration.`
+`$x-grill-me Grill me on a zero-downtime storage migration.`

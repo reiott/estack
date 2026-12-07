@@ -1,10 +1,10 @@
 ---
-name: investigate
+name: x-investigate
 description: Investigate an engineering question using authorized repository, documentation, Git history, configuration, logs and metrics; produce a traceable
   evidence record and falsifiable conclusion.
 ---
 
-# estack / investigate
+# estack / x-investigate
 
 ## Operating contract (all estack skills)
 - Follow user scope, repository instructions and organizational access/security policy. Default to explanation, planning and authorized, narrowly scoped local inspection; no edits, deploys, remote commands, live probes, expensive scans or state-changing operations without separate explicit authorization for the relevant scope. Never bypass controls or seek credentials, private keys, tokens, unrestricted environment dumps or sensitive raw data. Do not send internal content to external services. Stop on access denial and ask for sanitized evidence if needed.
@@ -19,7 +19,7 @@ description: Investigate an engineering question using authorized repository, do
 4. Follow strongest discriminating evidence; test hypotheses with minimally invasive checks. Explain why rejected alternatives are weaker, not impossible. Stop when question is resolved or remaining checks are blocked/low value.
 5. Present answer, source trail, limitations, missing evidence and next high-value question/check. Do not turn investigation into remediation or code changes unless separately requested.
 ## Output
-Question, concise conclusion, evidence ledger, competing hypotheses, confidence and next steps. For incident management use `$troubleshoot`; for historical design motive use `$why`.
+Question, concise conclusion, evidence ledger, competing hypotheses, confidence and next steps. For incident management use `$x-troubleshoot`; for historical design motive use `$x-why`.
 
 ## Optional domain references
 Read only the relevant file(s) relative to this SKILL.md; do not load all by default. These are investigation checklists, not verified facts about the user’s environment or authorization to run commands. For unfamiliar domains, use the same workflow and version-matched authorized evidence.
@@ -33,4 +33,4 @@ Read only the relevant file(s) relative to this SKILL.md; do not load all by def
 - `references/observability-data.md`
 
 ## Example request
-`$investigate Find where a JVM heap setting originates in a repo.`
+`$x-investigate Find where a JVM heap setting originates in a repo.`

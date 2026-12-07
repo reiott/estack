@@ -1,10 +1,10 @@
 ---
-name: validate
-description: Design or assess verification for code, infrastructure, deployment, migration and operations; define test cases, expected outcomes, evidence,
-  acceptance gates and recovery readiness.
+name: x-how
+description: Explain how a system, codebase, configuration, command or distributed runtime works; trace implementation, request/data flow, operational behavior
+  and verification. Use for technical understanding, not for making changes.
 ---
 
-# estack / validate
+# estack / x-how
 
 ## Operating contract (all estack skills)
 - Follow user scope, repository instructions and organizational access/security policy. Default to explanation, planning and authorized, narrowly scoped local inspection; no edits, deploys, remote commands, live probes, expensive scans or state-changing operations without separate explicit authorization for the relevant scope. Never bypass controls or seek credentials, private keys, tokens, unrestricted environment dumps or sensitive raw data. Do not send internal content to external services. Stop on access denial and ask for sanitized evidence if needed.
@@ -13,13 +13,13 @@ description: Design or assess verification for code, infrastructure, deployment,
 - Match response depth to the request. Reply in the user's language (Korean for Korean requests); retain standard technical terms and literal code identifiers. Explain unfamiliar mechanisms, not elementary programming concepts unless asked. Use concrete examples, diagrams or tables only when useful. State assumptions and remaining blockers.
 
 ## Procedure
-1. Establish intended behavior, environment, changed scope, invariants, SLO and acceptance owners. Convert claims into measurable assertions; do not invent thresholds.
-2. Build proportional verification layers: static/lint/schema; render/config and effective state; unit/component; integration; end-to-end functional; idempotence; regression/performance; recovery/failure; operational readiness. Select applicable layers only and explain coverage gaps.
-3. Create a test matrix with ID, purpose, prerequisite, target, command or method, expected outcome, evidence artifact, side effects, cleanup and status. Separate dry-run checks from real execution; a successful process start or exit code alone is insufficient.
-4. Use disposable fixtures/sandbox first, then authorized canary, then approved live checks. Failure injection, writes, traffic generation and destructive tests require explicit authorization; keep scope, rate and cleanup bounded.
-5. Compare baseline and post-change behavior. For stateful systems check correctness, permissions, data/metadata consistency and recovery; avoid unjustified full scans. Define go/no-go and rollback conditions.
+1. Define the question and boundary: upstream concept, local implementation, command or runtime behavior. Identify actors, purpose, inputs/outputs, version and environment. Give a short mental model first.
+2. For a repository, locate the entry point and trace actual call/configuration/deployment paths through relevant files, variables, templates and dependencies. Separate declared state from observed runtime; do not read everything indiscriminately.
+3. Describe responsibilities, interfaces, control/data/metadata paths and sequence. For each important step explain what triggers it, state transitions, success, retries/timeouts, failure propagation and resource use. Distinguish mandatory from optional components.
+4. For a setting or command, explain syntax/units/defaults only if verified, scope, effective value resolution, output interpretation, version caveats, side effects and why it matters. If defaults are unknown, say so.
+5. Relate to operations: signals, common bottlenecks, failure modes and safe verification. Point to the next relevant file or observation.
 ## Output
-Acceptance criteria, test matrix and coverage gaps. Status vocabulary: PASS (observed matching evidence), FAIL (observed mismatch), NOT RUN (only planned), BLOCKED (missing prerequisite), N/A (reason). Never report PASS for a proposed command or simulation of a different environment.
+Start with the direct answer, then a mechanism/sequence, local evidence vs upstream behavior, operational implications, and validation/unknowns as relevant. Do not turn a simple conceptual question into a full audit. For WHY of historical choices, suggest `$x-why`.
 
 ## Optional domain references
 Read only the relevant file(s) relative to this SKILL.md; do not load all by default. These are investigation checklists, not verified facts about the user’s environment or authorization to run commands. For unfamiliar domains, use the same workflow and version-matched authorized evidence.
@@ -33,4 +33,4 @@ Read only the relevant file(s) relative to this SKILL.md; do not load all by def
 - `references/observability-data.md`
 
 ## Example request
-`$validate Create verification for a new Hadoop cluster; do not execute.`
+`$x-how Explain how the Ansible playbook renders HDFS config and triggers handlers; no edits.`

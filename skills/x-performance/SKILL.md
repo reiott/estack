@@ -1,10 +1,10 @@
 ---
-name: learn
-description: Teach a new engineering domain through a structured learning path, mental models, practical exercises, knowledge checks and links between concepts
-  and real operations.
+name: x-performance
+description: Analyze latency, throughput, scalability, saturation or resource cost; locate bottlenecks using comparable measurements, controlled experiments
+  and correctness guardrails.
 ---
 
-# estack / learn
+# estack / x-performance
 
 ## Operating contract (all estack skills)
 - Follow user scope, repository instructions and organizational access/security policy. Default to explanation, planning and authorized, narrowly scoped local inspection; no edits, deploys, remote commands, live probes, expensive scans or state-changing operations without separate explicit authorization for the relevant scope. Never bypass controls or seek credentials, private keys, tokens, unrestricted environment dumps or sensitive raw data. Do not send internal content to external services. Stop on access denial and ask for sanitized evidence if needed.
@@ -13,13 +13,13 @@ description: Teach a new engineering domain through a structured learning path, 
 - Match response depth to the request. Reply in the user's language (Korean for Korean requests); retain standard technical terms and literal code identifiers. Explain unfamiliar mechanisms, not elementary programming concepts unless asked. Use concrete examples, diagrams or tables only when useful. State assumptions and remaining blockers.
 
 ## Procedure
-1. Assess known prerequisites from conversation; identify learning goal and available safe lab environment. Avoid re-teaching basics the user already knows; adapt depth and pace.
-2. Create a concept dependency map and sequence from mental model to implementation and operations. For each topic explain what/why/how, trade-offs, concrete failure examples and how to recognize them.
-3. Use practical exercises grounded in accessible code/config or disposable lab fixtures. Provide learning objective, setup assumptions, task, expected observation, explanation and cleanup. Label simulations and untested commands; do not execute live actions.
-4. Ask useful retrieval questions or mini-scenarios (one at a time if tutoring interactively); provide hints and feedback, not just answers. Contrast plausible misconceptions and connect to the user's current work.
-5. End with a measurable capability checklist, a next exercise and optional versioned upstream reading; distinguish knowledge gaps from lack of access to actual systems.
+1. Define workload, objective (latency/throughput/cost), metric unit, baseline, regression window, version and acceptable guardrails. Compare like-for-like volume, concurrency, partitioning, cache state and resources.
+2. Decompose critical path into service/queue/IO/compute stages; examine CPU, memory/GC, disk, network, locks, metadata, scheduling, skew, spill and downstream dependencies as relevant. Use per-stage/node/task distributions and tail latency; do not infer bottleneck from one high utilization signal.
+3. Rank bottleneck hypotheses with evidence and expected signatures. Check limits/throttling, queueing, utilization vs saturation and resource contention. Identify missing measurements before suggesting tuning.
+4. Propose controlled experiment: one material change, bounded workload, repeated samples, baseline, target and guardrail metrics, cost, stop/rollback and expected causal effect. Do not generate load or attach profilers without authorization.
+5. Evaluate results including correctness, variability, resource cost and cross-workload impact. Do not claim improvements without comparable measured results; identify next limiting resource.
 ## Output
-Learning objective, ordered modules, exercises and acceptance/self-checks, next step. For a single mechanism explanation use `$how`; for design reasoning use `$why`.
+Baseline/target, critical path, ranked bottlenecks and signals, experiment plan, comparison and confidence. Separate observations from suggested configuration values; do not prescribe arbitrary tuning constants.
 
 ## Optional domain references
 Read only the relevant file(s) relative to this SKILL.md; do not load all by default. These are investigation checklists, not verified facts about the user’s environment or authorization to run commands. For unfamiliar domains, use the same workflow and version-matched authorized evidence.
@@ -33,4 +33,4 @@ Read only the relevant file(s) relative to this SKILL.md; do not load all by def
 - `references/observability-data.md`
 
 ## Example request
-`$learn Teach HDFS, YARN and Spark operations to an experienced SRE over four weeks.`
+`$x-performance Spark runtime doubled; explain how to isolate shuffle, skew, GC and queue delay.`

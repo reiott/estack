@@ -1,10 +1,10 @@
 ---
-name: in-your-own-words
+name: x-in-your-own-words
 description: Restate the user’s intended task before acting; confirm goals, deliverables, scope, constraints, assumptions, acceptance criteria and exclusions,
   especially for complex engineering work.
 ---
 
-# estack / in-your-own-words
+# estack / x-in-your-own-words
 
 ## Operating contract (all estack skills)
 - Follow user scope, repository instructions and organizational access/security policy. Default to explanation, planning and authorized, narrowly scoped local inspection; no edits, deploys, remote commands, live probes, expensive scans or state-changing operations without separate explicit authorization for the relevant scope. Never bypass controls or seek credentials, private keys, tokens, unrestricted environment dumps or sensitive raw data. Do not send internal content to external services. Stop on access denial and ask for sanitized evidence if needed.
@@ -22,4 +22,4 @@ description: Restate the user’s intended task before acting; confirm goals, de
 “I understand the goal as …”; deliverable and scope; constraints/non-goals; success criteria; assumptions/one question if necessary; confirmation. Keep proportional to complexity.
 
 ## Example request
-`$in-your-own-words Restate my request to analyze an Ansible repo without editing.`
+`$x-in-your-own-words Restate my request to analyze an Ansible repo without editing.`

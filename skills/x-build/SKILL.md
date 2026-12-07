@@ -1,10 +1,10 @@
 ---
-name: why
-description: Explain why a design, dependency, configuration, command or technology choice exists; reconstruct documented rationale, constraints, alternatives
-  and trade-offs without inventing historical intent.
+name: x-build
+description: Design or implement reproducible infrastructure and system provisioning using declarative automation, dependency ordering, idempotency, tests
+  and safe rollout.
 ---
 
-# estack / why
+# estack / x-build
 
 ## Operating contract (all estack skills)
 - Follow user scope, repository instructions and organizational access/security policy. Default to explanation, planning and authorized, narrowly scoped local inspection; no edits, deploys, remote commands, live probes, expensive scans or state-changing operations without separate explicit authorization for the relevant scope. Never bypass controls or seek credentials, private keys, tokens, unrestricted environment dumps or sensitive raw data. Do not send internal content to external services. Stop on access denial and ask for sanitized evidence if needed.
@@ -13,13 +13,13 @@ description: Explain why a design, dependency, configuration, command or technol
 - Match response depth to the request. Reply in the user's language (Korean for Korean requests); retain standard technical terms and literal code identifiers. Explain unfamiliar mechanisms, not elementary programming concepts unless asked. Use concrete examples, diagrams or tables only when useful. State assumptions and remaining blockers.
 
 ## Procedure
-1. Identify the exact decision and time/context. Distinguish why a technology exists upstream from why this organization selected it and why a setting has its current value.
-2. For local rationale, start with relevant files/docs and scoped Git history (`git log -- <path>`, targeted `git show` or blame if permitted); consider ADRs, PRs, tickets and incident notes only when accessible. Do not assume linked records can be fetched or expose private history.
-3. Reconstruct prior problem, alternatives, constraints (scale, latency, availability, compatibility, security, cost, team ownership), chosen mechanism and resulting trade-offs. Separate contemporaneous evidence from retrospective reasoning. A commit changing a setting proves change, not motive.
-4. Evaluate counterfactuals: what breaks if removed or replaced, conditions under which alternatives win, and operational costs/failure modes introduced. Avoid claiming today's best choice was historically possible.
-5. Assess current validity against actual requirements and metrics; identify what evidence would confirm or falsify the explanation. Do not recommend change just because a design is old.
+1. Establish desired topology, node/service roles, versions, workload, resource sizing inputs, security boundaries, availability and ownership. Identify dependency graph and deployment entry point.
+2. If analyzing existing automation, trace inventory, variables, modules/roles/tasks/templates/handlers, artifacts and service startup; explain effective state and possible ordering/partial-failure issues. Do not edit in analysis mode.
+3. If implementation explicitly requested, propose minimal changes consistent with repo conventions, pinned dependencies, idempotent operations, explicit target selection, failure handling, safe defaults and secret references (never secret values). Separate provisioning from configuration where useful.
+4. Design tests: static syntax/render, disposable container or VM matching required capabilities, second-run idempotence, integration and staged canary. Explain limitations of check mode and container fidelity. Local file edits only within authorized scope; no live deployment by default.
+5. Produce rollout/recovery plan with prerequisites, health gates, stop criteria, ownership and post-build checks; consider re-run after partial failure and backup of stateful data. Report actual vs planned tests separately.
 ## Output
-Direct answer; documented rationale (or explicitly unavailable); technical rationale; alternatives/trade-offs; present-day applicability; unresolved questions. Cite the decision's evidence and label each inferred motive.
+Topology, dependency order, implementation or analysis scope, file mapping, test matrix, rollout and recovery. If sizing or environment details are unknown, use assumptions and explicitly avoid fabricated capacities.
 
 ## Optional domain references
 Read only the relevant file(s) relative to this SKILL.md; do not load all by default. These are investigation checklists, not verified facts about the user’s environment or authorization to run commands. For unfamiliar domains, use the same workflow and version-matched authorized evidence.
@@ -33,4 +33,4 @@ Read only the relevant file(s) relative to this SKILL.md; do not load all by def
 - `references/observability-data.md`
 
 ## Example request
-`$why Why was ViewFS replaced by Router-based Federation? No PR or design record available.`
+`$x-build Analyze an existing Ansible repository for cluster build; no changes.`

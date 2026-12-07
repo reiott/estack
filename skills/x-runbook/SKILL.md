@@ -1,10 +1,10 @@
 ---
-name: performance
-description: Analyze latency, throughput, scalability, saturation or resource cost; locate bottlenecks using comparable measurements, controlled experiments
-  and correctness guardrails.
+name: x-runbook
+description: Create or improve operational runbooks, SOPs, incident response and maintenance procedures with clear prerequisites, bounded steps, expected
+  outcomes, decision gates and rollback.
 ---
 
-# estack / performance
+# estack / x-runbook
 
 ## Operating contract (all estack skills)
 - Follow user scope, repository instructions and organizational access/security policy. Default to explanation, planning and authorized, narrowly scoped local inspection; no edits, deploys, remote commands, live probes, expensive scans or state-changing operations without separate explicit authorization for the relevant scope. Never bypass controls or seek credentials, private keys, tokens, unrestricted environment dumps or sensitive raw data. Do not send internal content to external services. Stop on access denial and ask for sanitized evidence if needed.
@@ -13,13 +13,13 @@ description: Analyze latency, throughput, scalability, saturation or resource co
 - Match response depth to the request. Reply in the user's language (Korean for Korean requests); retain standard technical terms and literal code identifiers. Explain unfamiliar mechanisms, not elementary programming concepts unless asked. Use concrete examples, diagrams or tables only when useful. State assumptions and remaining blockers.
 
 ## Procedure
-1. Define workload, objective (latency/throughput/cost), metric unit, baseline, regression window, version and acceptable guardrails. Compare like-for-like volume, concurrency, partitioning, cache state and resources.
-2. Decompose critical path into service/queue/IO/compute stages; examine CPU, memory/GC, disk, network, locks, metadata, scheduling, skew, spill and downstream dependencies as relevant. Use per-stage/node/task distributions and tail latency; do not infer bottleneck from one high utilization signal.
-3. Rank bottleneck hypotheses with evidence and expected signatures. Check limits/throttling, queueing, utilization vs saturation and resource contention. Identify missing measurements before suggesting tuning.
-4. Propose controlled experiment: one material change, bounded workload, repeated samples, baseline, target and guardrail metrics, cost, stop/rollback and expected causal effect. Do not generate load or attach profilers without authorization.
-5. Evaluate results including correctness, variability, resource cost and cross-workload impact. Do not claim improvements without comparable measured results; identify next limiting resource.
+1. Identify trigger, intended outcome, audience, owner, environment, permissions, tools/versions, scope, prerequisites and escalation contacts (use placeholders if unknown).
+2. Design sequence: prechecks/baseline, decision gate, action, immediate verification, postchecks, monitoring and handoff. Separate diagnostic steps from state-changing actions and require approval gates for the latter.
+3. For each actionable step include purpose, exact target/placeholder, command or method, expected output, failure interpretation, timeout or stop condition if grounded, side effects and evidence capture. Avoid copy-paste commands with unknown production identifiers; no secrets.
+4. Provide branches for common failures, escalation conditions, rollback/recovery and cleanup. If irreversible action or rollback unknown, explicitly stop and escalate. Do not assume re-running is safe.
+5. Review usability under pressure: ordering, bounded output, ownership, validation of user-facing health, communication, and version/date. Mark untested steps and rehearse in approved test environment.
 ## Output
-Baseline/target, critical path, ranked bottlenecks and signals, experiment plan, comparison and confidence. Separate observations from suggested configuration values; do not prescribe arbitrary tuning constants.
+Runbook with title/scope/owner/status, prerequisites, steps, decision table, stop/escalation, rollback and completion checklist. Draft only unless explicit execution requested.
 
 ## Optional domain references
 Read only the relevant file(s) relative to this SKILL.md; do not load all by default. These are investigation checklists, not verified facts about the user’s environment or authorization to run commands. For unfamiliar domains, use the same workflow and version-matched authorized evidence.
@@ -33,4 +33,4 @@ Read only the relevant file(s) relative to this SKILL.md; do not load all by def
 - `references/observability-data.md`
 
 ## Example request
-`$performance Spark runtime doubled; explain how to isolate shuffle, skew, GC and queue delay.`
+`$x-runbook Write a runbook for a service restart in an HA cluster.`

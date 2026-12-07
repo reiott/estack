@@ -1,10 +1,10 @@
 ---
-name: impact-analysis
-description: Assess blast radius and operational risk of a proposed change; map direct/transitive dependencies, affected cohorts, failure propagation, capacity
-  and rollback constraints.
+name: x-architecture
+description: Map existing or proposed system architecture, component boundaries, dependencies, data/control flows, failure domains, capacity and ownership;
+  distinguish as-is from to-be.
 ---
 
-# estack / impact-analysis
+# estack / x-architecture
 
 ## Operating contract (all estack skills)
 - Follow user scope, repository instructions and organizational access/security policy. Default to explanation, planning and authorized, narrowly scoped local inspection; no edits, deploys, remote commands, live probes, expensive scans or state-changing operations without separate explicit authorization for the relevant scope. Never bypass controls or seek credentials, private keys, tokens, unrestricted environment dumps or sensitive raw data. Do not send internal content to external services. Stop on access denial and ask for sanitized evidence if needed.
@@ -13,13 +13,13 @@ description: Assess blast radius and operational risk of a proposed change; map 
 - Match response depth to the request. Reply in the user's language (Korean for Korean requests); retain standard technical terms and literal code identifiers. Explain unfamiliar mechanisms, not elementary programming concepts unless asked. Use concrete examples, diagrams or tables only when useful. State assumptions and remaining blockers.
 
 ## Procedure
-1. Define exact before/after, target resources, environment, rollout scope, timing and expected benefit. Determine whether change is config/code/schema/network/identity/state and whether restart or replacement is needed.
-2. Trace direct and transitive dependency paths: clients, downstream/upstream services, shared metadata/control plane, state, auth, storage, monitoring and operators. Distinguish configured from observed dependencies; identify unknown consumers.
-3. Evaluate scenarios: normal rollout, mixed versions, partial failure, rollback, dependency overload, stale caches and data correctness. Assess blast radius by service/user/queue/namespace/AZ/tenant and time; quantify only with evidence.
-4. Rank risks by likelihood and consequence with rationale and confidence. Define safeguards: bounded canary, capacity headroom, monitoring, alert thresholds, abort criteria, approval, communication and recovery. Avoid false precision in risk scores.
-5. State decision gates and missing evidence. Do not make the change or assume rollback restores state; identify irreversible transitions.
+1. Define system boundary, stakeholders, workloads, goals and constraints. Clarify whether as-is discovery, target design or comparison; label unknown topology.
+2. Inventory components and responsibilities, interfaces/protocols, clients, data stores and ownership. Map synchronous/asynchronous dependencies, metadata/control/data paths and trust boundaries. Use scoped repo/config/docs; do not invent diagrams from filenames.
+3. Trace representative normal flows and critical failure scenarios; identify state, consistency, HA/fencing, fault domains, bottlenecks and shared dependencies. Distinguish physical placement from logical services.
+4. Assess scalability, SLO, operability, security, deployment and recovery, with capacity assumptions clearly separated from measurements. For proposed design compare realistic alternatives and trade-offs.
+5. Define evidence gaps and how to verify them; map each critical component to owner, health signal and failure impact when available.
 ## Output
-Change summary, dependency/affected-cohort matrix, risk scenarios, mitigation and monitoring, rollback/stop criteria, unknowns and readiness verdict.
+System context, component table, simple diagram (Mermaid/text as supported), request/data sequence, dependencies/failure domains, trade-offs and open questions. Mark proposed vs observed edges; don't fabricate ownership.
 
 ## Optional domain references
 Read only the relevant file(s) relative to this SKILL.md; do not load all by default. These are investigation checklists, not verified facts about the user’s environment or authorization to run commands. For unfamiliar domains, use the same workflow and version-matched authorized evidence.
@@ -33,4 +33,4 @@ Read only the relevant file(s) relative to this SKILL.md; do not load all by def
 - `references/observability-data.md`
 
 ## Example request
-`$impact-analysis Assess changing YARN queue capacity in a shared cluster.`
+`$x-architecture Map a Spark SQL gateway, metastore, YARN and HDFS from local docs.`

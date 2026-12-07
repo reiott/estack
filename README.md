@@ -25,11 +25,11 @@ for src in skills/*; do
 done
 ```
 
-동일 이름의 기존 스킬은 변경하지 않습니다. 특히 이전 Hadoop 패키지의 `grill-me`, `in-your-own-words`와 충돌할 수 있습니다. 기존 파일을 비교한 뒤 필요하면 기존 폴더를 스킬 검색 경로 외부에 백업하고 해당 스킬만 다시 설치하세요. 이름을 바꾸려면 디렉터리 및 SKILL.md front matter의 name, 호출 예시를 함께 변경하세요. 기존 `hadoop-*` 스킬은 병존 가능합니다.
+모든 스킬 이름에 `x-` 접두사를 붙여 `build`, `review` 같은 일반적인 이름이나 이전 Hadoop 패키지의 `grill-me`, `in-your-own-words`와 충돌하지 않도록 했습니다. 동일 이름의 기존 스킬은 변경하지 않습니다. 이름을 바꾸려면 디렉터리 및 SKILL.md front matter의 name, 호출 예시를 함께 변경하세요. 기존 `hadoop-*` 스킬은 병존 가능합니다.
 
 프로젝트 전용 설치: 위 루프의 목적지 경로를 `<project>/.agents/skills/`로 변경하고 해당 디렉터리를 먼저 생성합니다. 회사 Git 저장소에 스킬을 추가하거나 커밋하기 전에 팀 정책을 확인하세요. Codex CLI가 원격 서버에서 실행되면 그 서버의 사용자 홈이 기준입니다. Mac CLI에서 회사 Gateway를 사용한다면 일반적으로 Mac 사용자 홈이 기준이지만 사내 정책과 설정이 우선합니다.
 
-새 Codex 세션을 열고 `$`를 입력하여 스킬을 선택하거나 `$how`처럼 명시적으로 호출합니다. `/skills` 명령이 지원되는 CLI 버전에서는 목록도 확인할 수 있습니다. 설치 검증:
+새 Codex 세션을 열고 `$`를 입력하여 스킬을 선택하거나 `$x-how`처럼 명시적으로 호출합니다. `/skills` 명령이 지원되는 CLI 버전에서는 목록도 확인할 수 있습니다. 설치 검증:
 
 ```bash
 find "$HOME/.agents/skills" -name SKILL.md -print
@@ -42,21 +42,21 @@ codex --version
 
 | Skill | 역할 | 예시 |
 |---|---|---|
-| how | 동작 원리 | `$how HDFS Router의 요청 경로를 분석해줘` |
-| why | 설계 배경 | `$why 이 Ansible role의 설계 이유를 Git 기록으로 조사해줘` |
-| learn | 체계적인 학습 | `$learn YARN 운영을 실습 중심으로 학습하고 싶어` |
-| architecture | 시스템 구조 | `$architecture 이 저장소의 컴포넌트와 의존 관계를 정리해줘` |
-| investigate | 증거 기반 조사 | `$investigate JVM heap 설정이 어디서 생성되는지 추적해줘` |
-| impact-analysis | 변경 영향 | `$impact-analysis YARN queue 용량 변경 영향 분석` |
-| grill-me | 설계 검토 질문 | `$grill-me 무중단 마이그레이션 계획을 검토해줘` |
-| in-your-own-words | 의도 확인 | `$in-your-own-words 내 요청을 네 말로 다시 설명해줘` |
-| review | 코드/설정 리뷰 | `$review 이 Ansible diff의 운영 위험을 확인해줘` |
-| build | 구축 및 자동화 | `$build 클러스터 구축 플랜과 검증을 작성해줘` |
-| migrate | 전환 계획 | `$migrate Cloudera에서 OSS Hadoop으로 전환 계획` |
-| validate | 검증 | `$validate 구축 성공을 증명할 테스트를 설계해줘` |
-| troubleshoot | 장애 대응 | `$troubleshoot Spark job 실패 원인 가설을 세워줘` |
-| performance | 성능 분석 | `$performance Spark shuffle 병목을 조사할 계획` |
-| runbook | 운영 절차서 | `$runbook HA 서비스 점검 및 재시작 절차 초안` |
+| x-how | 동작 원리 | `$x-how HDFS Router의 요청 경로를 분석해줘` |
+| x-why | 설계 배경 | `$x-why 이 Ansible role의 설계 이유를 Git 기록으로 조사해줘` |
+| x-learn | 체계적인 학습 | `$x-learn YARN 운영을 실습 중심으로 학습하고 싶어` |
+| x-architecture | 시스템 구조 | `$x-architecture 이 저장소의 컴포넌트와 의존 관계를 정리해줘` |
+| x-investigate | 증거 기반 조사 | `$x-investigate JVM heap 설정이 어디서 생성되는지 추적해줘` |
+| x-impact-analysis | 변경 영향 | `$x-impact-analysis YARN queue 용량 변경 영향 분석` |
+| x-grill-me | 설계 검토 질문 | `$x-grill-me 무중단 마이그레이션 계획을 검토해줘` |
+| x-in-your-own-words | 의도 확인 | `$x-in-your-own-words 내 요청을 네 말로 다시 설명해줘` |
+| x-review | 코드/설정 리뷰 | `$x-review 이 Ansible diff의 운영 위험을 확인해줘` |
+| x-build | 구축 및 자동화 | `$x-build 클러스터 구축 플랜과 검증을 작성해줘` |
+| x-migrate | 전환 계획 | `$x-migrate Cloudera에서 OSS Hadoop으로 전환 계획` |
+| x-validate | 검증 | `$x-validate 구축 성공을 증명할 테스트를 설계해줘` |
+| x-troubleshoot | 장애 대응 | `$x-troubleshoot Spark job 실패 원인 가설을 세워줘` |
+| x-performance | 성능 분석 | `$x-performance Spark shuffle 병목을 조사할 계획` |
+| x-runbook | 운영 절차서 | `$x-runbook HA 서비스 점검 및 재시작 절차 초안` |
 
 ## 3. 기술별 레퍼런스
 
@@ -75,13 +75,13 @@ codex --version
 
 ## 4. 권장 워크플로
 
-- 학습: `$architecture` → `$how` → `$why` → `$learn`
-- 구축: `$in-your-own-words` → `$grill-me` → `$build` → `$review` → `$validate`
-- 장애: `$troubleshoot` → 필요 시 `$investigate` → `$validate` → `$runbook`
-- 성능: `$performance` → `$impact-analysis` → 승인된 실험 → `$validate`
-- 전환: `$grill-me` → `$migrate` → `$impact-analysis` → `$review` → `$validate` → `$runbook`
+- 학습: `$x-architecture` → `$x-how` → `$x-why` → `$x-learn`
+- 구축: `$x-in-your-own-words` → `$x-grill-me` → `$x-build` → `$x-review` → `$x-validate`
+- 장애: `$x-troubleshoot` → 필요 시 `$x-investigate` → `$x-validate` → `$x-runbook`
+- 성능: `$x-performance` → `$x-impact-analysis` → 승인된 실험 → `$x-validate`
+- 전환: `$x-grill-me` → `$x-migrate` → `$x-impact-analysis` → `$x-review` → `$x-validate` → `$x-runbook`
 
-각 단계는 사용자 또는 에이전트가 명시적으로 호출합니다. 화살표는 추천 순서이지 자동 실행 체인이나 권한 부여가 아닙니다. `grill-me`, `in-your-own-words`는 사용자 답변을 기다리는 인터랙티브 스킬입니다.
+각 단계는 사용자 또는 에이전트가 명시적으로 호출합니다. 화살표는 추천 순서이지 자동 실행 체인이나 권한 부여가 아닙니다. `x-grill-me`, `x-in-your-own-words`는 사용자 답변을 기다리는 인터랙티브 스킬입니다.
 
 ## 5. 공통 정책과 한계
 

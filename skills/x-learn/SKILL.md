@@ -1,10 +1,10 @@
 ---
-name: migrate
-description: Plan safe migration, upgrade, cutover or platform replacement; assess compatibility, state and data transfer, coexistence, staged rollout,
-  rollback and acceptance.
+name: x-learn
+description: Teach a new engineering domain through a structured learning path, mental models, practical exercises, knowledge checks and links between concepts
+  and real operations.
 ---
 
-# estack / migrate
+# estack / x-learn
 
 ## Operating contract (all estack skills)
 - Follow user scope, repository instructions and organizational access/security policy. Default to explanation, planning and authorized, narrowly scoped local inspection; no edits, deploys, remote commands, live probes, expensive scans or state-changing operations without separate explicit authorization for the relevant scope. Never bypass controls or seek credentials, private keys, tokens, unrestricted environment dumps or sensitive raw data. Do not send internal content to external services. Stop on access denial and ask for sanitized evidence if needed.
@@ -13,13 +13,13 @@ description: Plan safe migration, upgrade, cutover or platform replacement; asse
 - Match response depth to the request. Reply in the user's language (Korean for Korean requests); retain standard technical terms and literal code identifiers. Explain unfamiliar mechanisms, not elementary programming concepts unless asked. Use concrete examples, diagrams or tables only when useful. State assumptions and remaining blockers.
 
 ## Procedure
-1. Inventory source/target versions, topology, data/state owners, dependencies, clients, auth, traffic and operational ownership. Define goals, compatibility, downtime, RPO/RTO, acceptance and constraints. Mark unknowns that block cutover.
-2. Compare API/protocol/schema/format/config/auth compatibility, mixed-version behavior and resource capacity. Map data, metadata, permissions, encryption, checkpoints, jobs and downstream consumers; assess transfer rate and delta strategy with measured inputs.
-3. Design phases: prerequisites/backup and restore rehearsal; test/pilot; initial copy or provisioning; incremental synchronization; consistency validation; cutover with explicit write ownership, fencing and client routing; monitoring and decommission after retention/acceptance. Not every migration uses dual writes; analyze duplication and divergence risks.
-4. Specify per-phase entry/exit gates, owner, exact scope, dependency, expected evidence, abort trigger and estimated time only when grounded. Define point of no return and distinguish reversible config rollback from data recovery after new writes. Do not assume rollback is possible.
-5. Validate functional, performance, data and operational readiness; record residual risks and communication/on-call plan. Do not execute migration or alter source/target state without approval.
+1. Assess known prerequisites from conversation; identify learning goal and available safe lab environment. Avoid re-teaching basics the user already knows; adapt depth and pace.
+2. Create a concept dependency map and sequence from mental model to implementation and operations. For each topic explain what/why/how, trade-offs, concrete failure examples and how to recognize them.
+3. Use practical exercises grounded in accessible code/config or disposable lab fixtures. Provide learning objective, setup assumptions, task, expected observation, explanation and cleanup. Label simulations and untested commands; do not execute live actions.
+4. Ask useful retrieval questions or mini-scenarios (one at a time if tutoring interactively); provide hints and feedback, not just answers. Contrast plausible misconceptions and connect to the user's current work.
+5. End with a measurable capability checklist, a next exercise and optional versioned upstream reading; distinguish knowledge gaps from lack of access to actual systems.
 ## Output
-Source/target matrix, migration sequence, compatibility gaps, validation and cutover gates, rollback/recovery table, risk register and open decisions. Flag insufficient evidence explicitly.
+Learning objective, ordered modules, exercises and acceptance/self-checks, next step. For a single mechanism explanation use `$x-how`; for design reasoning use `$x-why`.
 
 ## Optional domain references
 Read only the relevant file(s) relative to this SKILL.md; do not load all by default. These are investigation checklists, not verified facts about the user’s environment or authorization to run commands. For unfamiliar domains, use the same workflow and version-matched authorized evidence.
@@ -33,4 +33,4 @@ Read only the relevant file(s) relative to this SKILL.md; do not load all by def
 - `references/observability-data.md`
 
 ## Example request
-`$migrate Plan Cloudera-to-OSS NameNode/DataNode migration with ongoing writes.`
+`$x-learn Teach HDFS, YARN and Spark operations to an experienced SRE over four weeks.`

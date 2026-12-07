@@ -1,10 +1,10 @@
 ---
-name: architecture
-description: Map existing or proposed system architecture, component boundaries, dependencies, data/control flows, failure domains, capacity and ownership;
-  distinguish as-is from to-be.
+name: x-why
+description: Explain why a design, dependency, configuration, command or technology choice exists; reconstruct documented rationale, constraints, alternatives
+  and trade-offs without inventing historical intent.
 ---
 
-# estack / architecture
+# estack / x-why
 
 ## Operating contract (all estack skills)
 - Follow user scope, repository instructions and organizational access/security policy. Default to explanation, planning and authorized, narrowly scoped local inspection; no edits, deploys, remote commands, live probes, expensive scans or state-changing operations without separate explicit authorization for the relevant scope. Never bypass controls or seek credentials, private keys, tokens, unrestricted environment dumps or sensitive raw data. Do not send internal content to external services. Stop on access denial and ask for sanitized evidence if needed.
@@ -13,13 +13,13 @@ description: Map existing or proposed system architecture, component boundaries,
 - Match response depth to the request. Reply in the user's language (Korean for Korean requests); retain standard technical terms and literal code identifiers. Explain unfamiliar mechanisms, not elementary programming concepts unless asked. Use concrete examples, diagrams or tables only when useful. State assumptions and remaining blockers.
 
 ## Procedure
-1. Define system boundary, stakeholders, workloads, goals and constraints. Clarify whether as-is discovery, target design or comparison; label unknown topology.
-2. Inventory components and responsibilities, interfaces/protocols, clients, data stores and ownership. Map synchronous/asynchronous dependencies, metadata/control/data paths and trust boundaries. Use scoped repo/config/docs; do not invent diagrams from filenames.
-3. Trace representative normal flows and critical failure scenarios; identify state, consistency, HA/fencing, fault domains, bottlenecks and shared dependencies. Distinguish physical placement from logical services.
-4. Assess scalability, SLO, operability, security, deployment and recovery, with capacity assumptions clearly separated from measurements. For proposed design compare realistic alternatives and trade-offs.
-5. Define evidence gaps and how to verify them; map each critical component to owner, health signal and failure impact when available.
+1. Identify the exact decision and time/context. Distinguish why a technology exists upstream from why this organization selected it and why a setting has its current value.
+2. For local rationale, start with relevant files/docs and scoped Git history (`git log -- <path>`, targeted `git show` or blame if permitted); consider ADRs, PRs, tickets and incident notes only when accessible. Do not assume linked records can be fetched or expose private history.
+3. Reconstruct prior problem, alternatives, constraints (scale, latency, availability, compatibility, security, cost, team ownership), chosen mechanism and resulting trade-offs. Separate contemporaneous evidence from retrospective reasoning. A commit changing a setting proves change, not motive.
+4. Evaluate counterfactuals: what breaks if removed or replaced, conditions under which alternatives win, and operational costs/failure modes introduced. Avoid claiming today's best choice was historically possible.
+5. Assess current validity against actual requirements and metrics; identify what evidence would confirm or falsify the explanation. Do not recommend change just because a design is old.
 ## Output
-System context, component table, simple diagram (Mermaid/text as supported), request/data sequence, dependencies/failure domains, trade-offs and open questions. Mark proposed vs observed edges; don't fabricate ownership.
+Direct answer; documented rationale (or explicitly unavailable); technical rationale; alternatives/trade-offs; present-day applicability; unresolved questions. Cite the decision's evidence and label each inferred motive.
 
 ## Optional domain references
 Read only the relevant file(s) relative to this SKILL.md; do not load all by default. These are investigation checklists, not verified facts about the user’s environment or authorization to run commands. For unfamiliar domains, use the same workflow and version-matched authorized evidence.
@@ -33,4 +33,4 @@ Read only the relevant file(s) relative to this SKILL.md; do not load all by def
 - `references/observability-data.md`
 
 ## Example request
-`$architecture Map a Spark SQL gateway, metastore, YARN and HDFS from local docs.`
+`$x-why Why was ViewFS replaced by Router-based Federation? No PR or design record available.`

@@ -1,10 +1,10 @@
 ---
-name: how
-description: Explain how a system, codebase, configuration, command or distributed runtime works; trace implementation, request/data flow, operational behavior
-  and verification. Use for technical understanding, not for making changes.
+name: x-impact-analysis
+description: Assess blast radius and operational risk of a proposed change; map direct/transitive dependencies, affected cohorts, failure propagation, capacity
+  and rollback constraints.
 ---
 
-# estack / how
+# estack / x-impact-analysis
 
 ## Operating contract (all estack skills)
 - Follow user scope, repository instructions and organizational access/security policy. Default to explanation, planning and authorized, narrowly scoped local inspection; no edits, deploys, remote commands, live probes, expensive scans or state-changing operations without separate explicit authorization for the relevant scope. Never bypass controls or seek credentials, private keys, tokens, unrestricted environment dumps or sensitive raw data. Do not send internal content to external services. Stop on access denial and ask for sanitized evidence if needed.
@@ -13,13 +13,13 @@ description: Explain how a system, codebase, configuration, command or distribut
 - Match response depth to the request. Reply in the user's language (Korean for Korean requests); retain standard technical terms and literal code identifiers. Explain unfamiliar mechanisms, not elementary programming concepts unless asked. Use concrete examples, diagrams or tables only when useful. State assumptions and remaining blockers.
 
 ## Procedure
-1. Define the question and boundary: upstream concept, local implementation, command or runtime behavior. Identify actors, purpose, inputs/outputs, version and environment. Give a short mental model first.
-2. For a repository, locate the entry point and trace actual call/configuration/deployment paths through relevant files, variables, templates and dependencies. Separate declared state from observed runtime; do not read everything indiscriminately.
-3. Describe responsibilities, interfaces, control/data/metadata paths and sequence. For each important step explain what triggers it, state transitions, success, retries/timeouts, failure propagation and resource use. Distinguish mandatory from optional components.
-4. For a setting or command, explain syntax/units/defaults only if verified, scope, effective value resolution, output interpretation, version caveats, side effects and why it matters. If defaults are unknown, say so.
-5. Relate to operations: signals, common bottlenecks, failure modes and safe verification. Point to the next relevant file or observation.
+1. Define exact before/after, target resources, environment, rollout scope, timing and expected benefit. Determine whether change is config/code/schema/network/identity/state and whether restart or replacement is needed.
+2. Trace direct and transitive dependency paths: clients, downstream/upstream services, shared metadata/control plane, state, auth, storage, monitoring and operators. Distinguish configured from observed dependencies; identify unknown consumers.
+3. Evaluate scenarios: normal rollout, mixed versions, partial failure, rollback, dependency overload, stale caches and data correctness. Assess blast radius by service/user/queue/namespace/AZ/tenant and time; quantify only with evidence.
+4. Rank risks by likelihood and consequence with rationale and confidence. Define safeguards: bounded canary, capacity headroom, monitoring, alert thresholds, abort criteria, approval, communication and recovery. Avoid false precision in risk scores.
+5. State decision gates and missing evidence. Do not make the change or assume rollback restores state; identify irreversible transitions.
 ## Output
-Start with the direct answer, then a mechanism/sequence, local evidence vs upstream behavior, operational implications, and validation/unknowns as relevant. Do not turn a simple conceptual question into a full audit. For WHY of historical choices, suggest `$why`.
+Change summary, dependency/affected-cohort matrix, risk scenarios, mitigation and monitoring, rollback/stop criteria, unknowns and readiness verdict.
 
 ## Optional domain references
 Read only the relevant file(s) relative to this SKILL.md; do not load all by default. These are investigation checklists, not verified facts about the user’s environment or authorization to run commands. For unfamiliar domains, use the same workflow and version-matched authorized evidence.
@@ -33,4 +33,4 @@ Read only the relevant file(s) relative to this SKILL.md; do not load all by def
 - `references/observability-data.md`
 
 ## Example request
-`$how Explain how the Ansible playbook renders HDFS config and triggers handlers; no edits.`
+`$x-impact-analysis Assess changing YARN queue capacity in a shared cluster.`

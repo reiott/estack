@@ -1,10 +1,10 @@
 ---
-name: runbook
-description: Create or improve operational runbooks, SOPs, incident response and maintenance procedures with clear prerequisites, bounded steps, expected
-  outcomes, decision gates and rollback.
+name: x-validate
+description: Design or assess verification for code, infrastructure, deployment, migration and operations; define test cases, expected outcomes, evidence,
+  acceptance gates and recovery readiness.
 ---
 
-# estack / runbook
+# estack / x-validate
 
 ## Operating contract (all estack skills)
 - Follow user scope, repository instructions and organizational access/security policy. Default to explanation, planning and authorized, narrowly scoped local inspection; no edits, deploys, remote commands, live probes, expensive scans or state-changing operations without separate explicit authorization for the relevant scope. Never bypass controls or seek credentials, private keys, tokens, unrestricted environment dumps or sensitive raw data. Do not send internal content to external services. Stop on access denial and ask for sanitized evidence if needed.
@@ -13,13 +13,13 @@ description: Create or improve operational runbooks, SOPs, incident response and
 - Match response depth to the request. Reply in the user's language (Korean for Korean requests); retain standard technical terms and literal code identifiers. Explain unfamiliar mechanisms, not elementary programming concepts unless asked. Use concrete examples, diagrams or tables only when useful. State assumptions and remaining blockers.
 
 ## Procedure
-1. Identify trigger, intended outcome, audience, owner, environment, permissions, tools/versions, scope, prerequisites and escalation contacts (use placeholders if unknown).
-2. Design sequence: prechecks/baseline, decision gate, action, immediate verification, postchecks, monitoring and handoff. Separate diagnostic steps from state-changing actions and require approval gates for the latter.
-3. For each actionable step include purpose, exact target/placeholder, command or method, expected output, failure interpretation, timeout or stop condition if grounded, side effects and evidence capture. Avoid copy-paste commands with unknown production identifiers; no secrets.
-4. Provide branches for common failures, escalation conditions, rollback/recovery and cleanup. If irreversible action or rollback unknown, explicitly stop and escalate. Do not assume re-running is safe.
-5. Review usability under pressure: ordering, bounded output, ownership, validation of user-facing health, communication, and version/date. Mark untested steps and rehearse in approved test environment.
+1. Establish intended behavior, environment, changed scope, invariants, SLO and acceptance owners. Convert claims into measurable assertions; do not invent thresholds.
+2. Build proportional verification layers: static/lint/schema; render/config and effective state; unit/component; integration; end-to-end functional; idempotence; regression/performance; recovery/failure; operational readiness. Select applicable layers only and explain coverage gaps.
+3. Create a test matrix with ID, purpose, prerequisite, target, command or method, expected outcome, evidence artifact, side effects, cleanup and status. Separate dry-run checks from real execution; a successful process start or exit code alone is insufficient.
+4. Use disposable fixtures/sandbox first, then authorized canary, then approved live checks. Failure injection, writes, traffic generation and destructive tests require explicit authorization; keep scope, rate and cleanup bounded.
+5. Compare baseline and post-change behavior. For stateful systems check correctness, permissions, data/metadata consistency and recovery; avoid unjustified full scans. Define go/no-go and rollback conditions.
 ## Output
-Runbook with title/scope/owner/status, prerequisites, steps, decision table, stop/escalation, rollback and completion checklist. Draft only unless explicit execution requested.
+Acceptance criteria, test matrix and coverage gaps. Status vocabulary: PASS (observed matching evidence), FAIL (observed mismatch), NOT RUN (only planned), BLOCKED (missing prerequisite), N/A (reason). Never report PASS for a proposed command or simulation of a different environment.
 
 ## Optional domain references
 Read only the relevant file(s) relative to this SKILL.md; do not load all by default. These are investigation checklists, not verified facts about the user’s environment or authorization to run commands. For unfamiliar domains, use the same workflow and version-matched authorized evidence.
@@ -33,4 +33,4 @@ Read only the relevant file(s) relative to this SKILL.md; do not load all by def
 - `references/observability-data.md`
 
 ## Example request
-`$runbook Write a runbook for a service restart in an HA cluster.`
+`$x-validate Create verification for a new Hadoop cluster; do not execute.`
