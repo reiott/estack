@@ -1,7 +1,7 @@
 ---
 name: x-investigate
 description: Investigate an engineering question using authorized repository, documentation, Git history, configuration, logs and metrics; produce a traceable
-  evidence record and falsifiable conclusion.
+  evidence record and falsifiable conclusion. Not for active incidents (use x-troubleshoot), explaining a known mechanism (use x-how) or historical design motive (use x-why).
 ---
 
 # estack / x-investigate

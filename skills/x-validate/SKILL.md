@@ -1,7 +1,7 @@
 ---
 name: x-validate
 description: Design or assess verification for code, infrastructure, deployment, migration and operations; define test cases, expected outcomes, evidence,
-  acceptance gates and recovery readiness.
+  acceptance gates and recovery readiness. Not for finding defects in the change itself (use x-review) or assessing blast radius (use x-impact-analysis).
 ---
 
 # estack / x-validate

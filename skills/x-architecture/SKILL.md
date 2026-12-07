@@ -1,7 +1,7 @@
 ---
 name: x-architecture
 description: Map existing or proposed system architecture, component boundaries, dependencies, data/control flows, failure domains, capacity and ownership;
-  distinguish as-is from to-be.
+  distinguish as-is from to-be. Not for explaining one mechanism in depth (use x-how) or assessing a specific change (use x-impact-analysis).
 ---
 
 # estack / x-architecture

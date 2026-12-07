@@ -1,7 +1,7 @@
 ---
 name: x-build
 description: Design or implement reproducible infrastructure and system provisioning using declarative automation, dependency ordering, idempotency, tests
-  and safe rollout.
+  and safe rollout. Not for reviewing an existing diff (use x-review) or planning cutover from an existing platform (use x-migrate).
 ---
 
 # estack / x-build

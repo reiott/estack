@@ -1,7 +1,7 @@
 ---
 name: x-how
 description: Explain how a system, codebase, configuration, command or distributed runtime works; trace implementation, request/data flow, operational behavior
-  and verification. Use for technical understanding, not for making changes.
+  and verification. Use for technical understanding, not for making changes. Not for uncertain questions that need hypotheses tested against evidence (use x-investigate) or historical rationale (use x-why).
 ---
 
 # estack / x-how

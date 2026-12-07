@@ -1,7 +1,7 @@
 ---
 name: x-troubleshoot
 description: Diagnose operational incidents and failures through scoped evidence, impact assessment, ranked hypotheses, discriminating checks, mitigation
-  and recovery verification.
+  and recovery verification. Not for questions without an active incident (use x-investigate) or slowness analysis outside an incident (use x-performance).
 ---
 
 # estack / x-troubleshoot

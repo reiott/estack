@@ -1,7 +1,7 @@
 ---
 name: x-impact-analysis
 description: Assess blast radius and operational risk of a proposed change; map direct/transitive dependencies, affected cohorts, failure propagation, capacity
-  and rollback constraints.
+  and rollback constraints. Not for finding defects in the change itself (use x-review) or designing tests (use x-validate).
 ---
 
 # estack / x-impact-analysis

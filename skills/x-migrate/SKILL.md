@@ -1,7 +1,7 @@
 ---
 name: x-migrate
 description: Plan safe migration, upgrade, cutover or platform replacement; assess compatibility, state and data transfer, coexistence, staged rollout,
-  rollback and acceptance.
+  rollback and acceptance. Not for building a new system from scratch (use x-build) or the blast radius of a single change (use x-impact-analysis).
 ---
 
 # estack / x-migrate

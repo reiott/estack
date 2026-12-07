@@ -1,7 +1,7 @@
 ---
 name: x-runbook
 description: Create or improve operational runbooks, SOPs, incident response and maintenance procedures with clear prerequisites, bounded steps, expected
-  outcomes, decision gates and rollback.
+  outcomes, decision gates and rollback. Not for diagnosing a live incident (use x-troubleshoot) or designing acceptance tests (use x-validate).
 ---
 
 # estack / x-runbook

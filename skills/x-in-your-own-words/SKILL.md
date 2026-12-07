@@ -1,7 +1,7 @@
 ---
 name: x-in-your-own-words
 description: Restate the user’s intended task before acting; confirm goals, deliverables, scope, constraints, assumptions, acceptance criteria and exclusions,
-  especially for complex engineering work.
+  especially for complex engineering work. Not for challenging the decisions in a plan (use x-grill-me).
 ---
 
 # estack / x-in-your-own-words

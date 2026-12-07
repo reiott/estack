@@ -1,7 +1,7 @@
 ---
 name: x-learn
 description: Teach a new engineering domain through a structured learning path, mental models, practical exercises, knowledge checks and links between concepts
-  and real operations.
+  and real operations. Not for a single mechanism question (use x-how) or design reasoning (use x-why).
 ---
 
 # estack / x-learn

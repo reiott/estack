@@ -1,7 +1,7 @@
 ---
 name: x-review
 description: Review code, configuration, infrastructure plans, runbooks or architecture for correctness, safety, security, reliability and maintainability;
-  report actionable prioritized findings.
+  report actionable prioritized findings. Not for the blast radius of a change (use x-impact-analysis) or designing tests that prove behavior (use x-validate).
 ---
 
 # estack / x-review

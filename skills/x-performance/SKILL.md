@@ -1,7 +1,7 @@
 ---
 name: x-performance
 description: Analyze latency, throughput, scalability, saturation or resource cost; locate bottlenecks using comparable measurements, controlled experiments
-  and correctness guardrails.
+  and correctness guardrails. Not for outages or functional failures (use x-troubleshoot).
 ---
 
 # estack / x-performance

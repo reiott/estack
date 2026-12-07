@@ -1,7 +1,7 @@
 ---
 name: x-why
 description: Explain why a design, dependency, configuration, command or technology choice exists; reconstruct documented rationale, constraints, alternatives
-  and trade-offs without inventing historical intent.
+  and trade-offs without inventing historical intent. Not for how something currently works (use x-how).
 ---
 
 # estack / x-why

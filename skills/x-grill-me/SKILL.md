@@ -1,7 +1,7 @@
 ---
 name: x-grill-me
 description: Interactively challenge a plan or design to uncover missing requirements, assumptions, dependencies and trade-offs; ask one high-leverage question
-  at a time with options and a recommendation.
+  at a time with options and a recommendation. Not for restating a request before work starts (use x-in-your-own-words) or reviewing finished code or config (use x-review).
 ---
 
 # estack / x-grill-me
