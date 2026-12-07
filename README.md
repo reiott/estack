@@ -39,6 +39,8 @@ codex --version
 
 ## 2. 스킬 목록 및 호출 예시
 
+상황별 사용 예시와 팁은 [docs/usage.md](docs/usage.md)를 참고하세요.
+
 | Skill | 역할 | 예시 |
 |---|---|---|
 | x-how | 동작 원리 | `$x-how HDFS Router의 요청 경로를 분석해줘` |
