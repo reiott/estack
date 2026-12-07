@@ -91,6 +91,6 @@ codex --version
 
 모든 스킬의 `agents/openai.yaml`에는 `allow_implicit_invocation: false`를 설정했습니다. 명시적 호출을 기본으로 하며 자동 선택을 원한다면 개별 설정을 true로 변경할 수 있습니다(지원 CLI 버전 기준).
 
-영문 지침, 사용자 언어로 응답(한국어 요청에는 한국어)하도록 설계했습니다. `Observed / Documented / Upstream / Inference / Unknown`을 구분합니다. 운영 서버 명령, 변경, 비싼 조회, 외부 전송, 민감 데이터 접근은 기본적으로 허용하지 않으며 승인과 접근 정책이 우선합니다. 스킬은 모델에 전달되는 지침일 뿐 sandbox, ACL 또는 회사 Gateway의 보안 기능을 대체하거나 강제하지 않습니다.
+영문 지침, 사용자 언어로 응답(한국어 요청에는 한국어)하도록 설계했습니다. `Observed / Declared / Documented / Upstream / Inference / Unknown`을 구분합니다. 특히 설정 파일에 적힌 값(`Declared`)과 실제 런타임에서 확인한 값(`Observed`)을 구분합니다. 운영 서버 명령, 변경, 비싼 조회, 외부 전송, 민감 데이터 접근은 기본적으로 허용하지 않으며 승인과 접근 정책이 우선합니다. 스킬은 모델에 전달되는 지침일 뿐 sandbox, ACL 또는 회사 Gateway의 보안 기능을 대체하거나 강제하지 않습니다.
 
 테스트 계획은 `TESTS.md`를 참고하세요. 정적 검증은 `scripts/sync.sh --check`(레퍼런스 복사본 일치, 스킬 이름)뿐입니다. 실제 Codex 모델의 행동 테스트와 사내 Gateway 호환성은 이 패키지의 제작 환경에서 검증하지 않았습니다.
