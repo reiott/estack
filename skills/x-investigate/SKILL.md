@@ -19,7 +19,7 @@ description: Investigate an engineering question using authorized repository, do
 4. Follow strongest discriminating evidence; test hypotheses with minimally invasive checks. Explain why rejected alternatives are weaker, not impossible. Stop when question is resolved or remaining checks are blocked/low value.
 5. Present answer, source trail, limitations, missing evidence and next high-value question/check. Do not turn investigation into remediation or code changes unless separately requested.
 ## Output
-Question, concise conclusion, evidence ledger, competing hypotheses, confidence and next steps. For incident management use `$x-troubleshoot`; for historical design motive use `$x-why`.
+Question, concise conclusion, evidence ledger, competing hypotheses, confidence and next steps. For incident management use `$x-troubleshoot`; for historical design motive use `$x-why`; to explain a known mechanism use `$x-how`.
 
 ## Optional domain references
 Read only the relevant file(s) relative to this SKILL.md; do not load all by default. These are investigation checklists, not verified facts about the user’s environment or authorization to run commands. For unfamiliar domains, use the same workflow and version-matched authorized evidence.

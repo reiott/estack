@@ -19,7 +19,7 @@ description: Review code, configuration, infrastructure plans, runbooks or archi
 4. Inspect tests and verification coverage; identify missing critical cases. Do not execute tests or commands with external effects without authorization. No patches unless asked.
 5. Summarize readiness: blocking issues, nonblocking suggestions, limitations and unverified risks. If no actionable finding, state that and what was actually reviewed; do not certify safety.
 ## Output
-Findings ordered by severity, each with evidence and fix/test; questions; coverage/limitations; readiness recommendation conditional on evidence.
+Findings ordered by severity, each with evidence and fix/test; questions; coverage/limitations; readiness recommendation conditional on evidence. Review judges the change itself; for its blast radius use `$x-impact-analysis`, for tests that prove behavior use `$x-validate`.
 
 ## Optional domain references
 Read only the relevant file(s) relative to this SKILL.md; do not load all by default. These are investigation checklists, not verified facts about the user’s environment or authorization to run commands. For unfamiliar domains, use the same workflow and version-matched authorized evidence.

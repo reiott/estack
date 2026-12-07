@@ -19,7 +19,7 @@ description: Design or assess verification for code, infrastructure, deployment,
 4. Use disposable fixtures/sandbox first, then authorized canary, then approved live checks. Failure injection, writes, traffic generation and destructive tests require explicit authorization; keep scope, rate and cleanup bounded.
 5. Compare baseline and post-change behavior. For stateful systems check correctness, permissions, data/metadata consistency and recovery; avoid unjustified full scans. Define go/no-go and rollback conditions.
 ## Output
-Acceptance criteria, test matrix and coverage gaps. Status vocabulary: PASS (observed matching evidence), FAIL (observed mismatch), NOT RUN (only planned), BLOCKED (missing prerequisite), N/A (reason). Never report PASS for a proposed command or simulation of a different environment.
+Acceptance criteria, test matrix and coverage gaps. Status vocabulary: PASS (observed matching evidence), FAIL (observed mismatch), NOT RUN (only planned), BLOCKED (missing prerequisite), N/A (reason). Never report PASS for a proposed command or simulation of a different environment. For defects in the change itself use `$x-review`; for blast radius use `$x-impact-analysis`.
 
 ## Optional domain references
 Read only the relevant file(s) relative to this SKILL.md; do not load all by default. These are investigation checklists, not verified facts about the user’s environment or authorization to run commands. For unfamiliar domains, use the same workflow and version-matched authorized evidence.

@@ -19,7 +19,7 @@ description: Explain how a system, codebase, configuration, command or distribut
 4. For a setting or command, explain syntax/units/defaults only if verified, scope, effective value resolution, output interpretation, version caveats, side effects and why it matters. If defaults are unknown, say so.
 5. Relate to operations: signals, common bottlenecks, failure modes and safe verification. Point to the next relevant file or observation.
 ## Output
-Start with the direct answer, then a mechanism/sequence, local evidence vs upstream behavior, operational implications, and validation/unknowns as relevant. Do not turn a simple conceptual question into a full audit. For WHY of historical choices, suggest `$x-why`.
+Start with the direct answer, then a mechanism/sequence, local evidence vs upstream behavior, operational implications, and validation/unknowns as relevant. Do not turn a simple conceptual question into a full audit. For WHY of historical choices, suggest `$x-why`; if the answer is uncertain and needs competing hypotheses tested against evidence, suggest `$x-investigate`.
 
 ## Optional domain references
 Read only the relevant file(s) relative to this SKILL.md; do not load all by default. These are investigation checklists, not verified facts about the user’s environment or authorization to run commands. For unfamiliar domains, use the same workflow and version-matched authorized evidence.

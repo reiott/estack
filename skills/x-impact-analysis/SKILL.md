@@ -19,7 +19,7 @@ description: Assess blast radius and operational risk of a proposed change; map 
 4. Rank risks by likelihood and consequence with rationale and confidence. Define safeguards: bounded canary, capacity headroom, monitoring, alert thresholds, abort criteria, approval, communication and recovery. Avoid false precision in risk scores.
 5. State decision gates and missing evidence. Do not make the change or assume rollback restores state; identify irreversible transitions.
 ## Output
-Change summary, dependency/affected-cohort matrix, risk scenarios, mitigation and monitoring, rollback/stop criteria, unknowns and readiness verdict: `GO`, `GO-WITH-CONDITIONS` (list the conditions), `NO-GO` (name the blocking risk) or `INSUFFICIENT-EVIDENCE` (name the missing evidence).
+Change summary, dependency/affected-cohort matrix, risk scenarios, mitigation and monitoring, rollback/stop criteria, unknowns and readiness verdict: `GO`, `GO-WITH-CONDITIONS` (list the conditions), `NO-GO` (name the blocking risk) or `INSUFFICIENT-EVIDENCE` (name the missing evidence). For defects in the change itself use `$x-review`; for test design use `$x-validate`.
 
 ## Optional domain references
 Read only the relevant file(s) relative to this SKILL.md; do not load all by default. These are investigation checklists, not verified facts about the user’s environment or authorization to run commands. For unfamiliar domains, use the same workflow and version-matched authorized evidence.

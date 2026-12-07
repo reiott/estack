@@ -13,7 +13,7 @@ description: Teach a new engineering domain through a structured learning path, 
 - Match response depth to the request. Reply in the user's language (Korean for Korean requests); retain standard technical terms and literal code identifiers. Explain unfamiliar mechanisms, not elementary programming concepts unless asked. Use concrete examples, diagrams or tables only when useful. State assumptions and remaining blockers.
 
 ## Procedure
-1. Assess known prerequisites from conversation; identify learning goal and available safe lab environment. Avoid re-teaching basics the user already knows; adapt depth and pace.
+1. Assess known prerequisites from conversation; identify learning goal and available safe lab environment. Avoid re-teaching basics the user already knows; adapt depth and pace. Default to a written curriculum; switch to interactive tutoring (one question per turn, wait for the answer) only when the user asks.
 2. Create a concept dependency map and sequence from mental model to implementation and operations. For each topic explain what/why/how, trade-offs, concrete failure examples and how to recognize them.
 3. Use practical exercises grounded in accessible code/config or disposable lab fixtures. Provide learning objective, setup assumptions, task, expected observation, explanation and cleanup. Label simulations and untested commands; do not execute live actions.
 4. Ask useful retrieval questions or mini-scenarios (one at a time if tutoring interactively); provide hints and feedback, not just answers. Contrast plausible misconceptions and connect to the user's current work.
