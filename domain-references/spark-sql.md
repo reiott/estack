@@ -1,0 +1,7 @@
+# Spark, Hive, Trino and data platforms
+- Distinguish SQL gateway/session lifecycle, driver, cluster manager, executors, stages/tasks, shuffle, storage and metastore/catalog. Trace query planning, execution, data and result return paths. Identify Spark deployment mode and version, Hive Metastore schema/backend, table format and connector versions; do not assume a particular gateway implementation.
+- Signals: job/stage/task duration distributions, input/output bytes, shuffle read/write, fetch wait, spill, GC, executor loss, scheduler delay, skew, HMS latency and SQL queue time. Compare equivalent workloads/data/cluster conditions and AQE settings; slow task tails may dominate wall time.
+- Use approved Spark UI/event logs and query plans; avoid leaking SQL text, table names, data or tokens. Explain plan commands can still require metadata access. Do not collect production dataset contents or run unrestricted scans.
+- Verify with representative bounded queries, schema/null/partition/aggregate invariants, deterministic sample comparisons, output permissions and concurrency. Compare correctness before performance. A faster job with missing outputs is a regression.
+- Migration: catalog/metastore compatibility, table properties, storage semantics (object storage vs HDFS), commit protocol, reader/writer compatibility, ACLs, streaming checkpoints and rollback after new writes.
+Upstream: https://spark.apache.org/docs/ ; https://hive.apache.org/ ; https://trino.io/docs/current/ (select relevant release).

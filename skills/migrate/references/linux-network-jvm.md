@@ -1,0 +1,7 @@
+# Linux, networking and JVM
+- Trace service manager -> process -> threads -> syscalls/resources -> dependency; identify cgroup/container limits, NUMA and storage topology where relevant. Distinguish RSS, heap, page cache, swap and cgroup memory. Load average is not CPU utilization.
+- Candidate bounded observations: `uptime`, `free -h`, `vmstat 1 5`, `iostat -xz 1 5` (if installed), `df -h <mount>`, `df -i <mount>`, `systemctl status <unit> --no-pager`, targeted `journalctl -u <unit> --since ... --until ... -n 100`. Confirm OS/tool syntax and permissions. Review output sensitivity; some service status/logs expose secrets.
+- Compare CPU run queue, iowait, steal, disk latency/queue, memory pressure, TCP retransmits and connection limits over the same time window. Check DNS resolution, TLS trust, clock skew, routing and MTU only as relevant. Separate correlation from root cause.
+- JVM: heap occupancy after GC, pause time, allocation rate, thread pool saturation, native/off-heap and file descriptors. Thread dumps, heap dumps, profiling and tracing can expose secrets or add load; do not collect without approval. Avoid reading environment or credential files.
+- Verify with bounded probes, service dependency checks, error rates and resource headroom. Do not clear caches, kill processes, change sysctl or restart services without change approval.
+References: https://docs.kernel.org/ ; https://www.freedesktop.org/software/systemd/man/ ; https://docs.oracle.com/en/java/ .

@@ -1,0 +1,7 @@
+# Kubernetes and containers
+- Trace API server -> admission -> controller reconciliation -> scheduler -> kubelet/runtime -> network/storage. For requests trace ingress/service/endpoints/pods; identify DNS, CNI, CSI and policy. Distinguish desired spec, status, observed generation and actual workload health.
+- Candidate bounded observations in authorized context/namespace: `kubectl get deploy <name> -n <ns>`, `kubectl describe pod <pod> -n <ns>`, `kubectl logs <pod> -n <ns> --tail=100` (select container). Verify context, namespace and RBAC first; redact logs and avoid Secrets. Avoid cluster-wide dumps, exec and live probes without explicit scope.
+- Signals: pending scheduling reasons, requests/limits, CPU throttling, OOMKilled, restarts, readiness/liveness/startup, node pressure, endpoint readiness, API errors and controller reconciliation. Ready alone does not prove end-to-end success.
+- Review rollout strategy, PDB limitations, affinity, quotas, autoscaling, image/version pinning, persistent storage compatibility, upgrade skew and rollback of schema/state. Do not apply/delete/drain/scale or run privileged containers by default.
+- Docker is useful for package/config and isolated functional checks but shares host kernel (or VM kernel), often differs in init/network/storage/security from a production VM. Use approved disposable test environments, not the host Docker socket or privileged access unless separately approved.
+Upstream: https://kubernetes.io/docs/ ; https://docs.docker.com/ .
