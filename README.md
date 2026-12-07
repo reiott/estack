@@ -9,9 +9,8 @@ Infrastructure · SRE · Platform · Data Engineering · Distributed Systems
 회사에서 허용한 AI 및 파일 반입 정책을 먼저 확인하세요. 이 패키지는 Markdown과 YAML만 포함하며 설치 스크립트, 네트워크 의존성, MCP 요구사항은 없습니다.
 
 ```bash
-cd ~/Downloads
-unzip estack-v1.0.zip
-cd estack-v1.0
+git clone https://github.com/reiott/estack.git
+cd estack
 mkdir -p "$HOME/.agents/skills"
 for src in skills/*; do
   [ -f "$src/SKILL.md" ] || continue
@@ -60,10 +59,13 @@ codex --version
 
 ## 3. 기술별 레퍼런스
 
-`domain-references/`가 유지보수용 원본입니다. 개별 스킬 설치 시 다른 스킬에 의존하지 않도록 13개 기술 스킬 각각에 같은 레퍼런스를 복사해 두었습니다. 필요한 파일만 읽도록 SKILL.md에서 안내합니다. 의도 확인 및 질의 중심 스킬 2개에는 기술 레퍼런스가 필요하지 않습니다. 원본을 변경할 때 필요한 스킬의 `references/` 복사본에도 반영하세요.
+`domain-references/`가 유지보수용 원본입니다. 개별 스킬 설치 시 다른 스킬에 의존하지 않도록 13개 기술 스킬 각각에 같은 레퍼런스를 복사해 두었습니다. 필요한 파일만 읽도록 SKILL.md에서 안내합니다. 의도 확인 및 질의 중심 스킬 2개에는 기술 레퍼런스가 필요하지 않습니다. 원본을 수정한 뒤 `scripts/sync.sh`로 복사본을 갱신하고, `scripts/sync.sh --check`로 복사본 일치와 스킬 이름(front matter `name` = 폴더명)을 검증하세요.
 
 - distributed-systems: quorum, replication, failure domains, SLO
 - hadoop: HDFS, YARN, RBF, HA, config, validation
+- yarn: RM/NM, Capacity/Fair scheduler, queues, container sizing, ACCEPTED 진단
+- hive-metastore: HMS 구조, metastore DB, ACID/compaction, 스키마 업그레이드
+- hiveserver2: 인증/doAs, 쿼리 경로, Tez, HA/드레인
 - spark-sql: Spark, Hive, Trino, SQL gateway, correctness
 - linux-network-jvm: OS resource, systemd, network, GC
 - ansible: inventory, role, templates, handlers, idempotence, tests
@@ -89,4 +91,4 @@ codex --version
 
 영문 지침, 사용자 언어로 응답(한국어 요청에는 한국어)하도록 설계했습니다. `Observed / Documented / Upstream / Inference / Unknown`을 구분합니다. 운영 서버 명령, 변경, 비싼 조회, 외부 전송, 민감 데이터 접근은 기본적으로 허용하지 않으며 승인과 접근 정책이 우선합니다. 스킬은 모델에 전달되는 지침일 뿐 sandbox, ACL 또는 회사 Gateway의 보안 기능을 대체하거나 강제하지 않습니다.
 
-테스트 계획은 `TESTS.md`를 참고하세요. 파일 구조/YAML/참조 일치/ZIP 및 임시 설치 복사를 정적 검증합니다. 실제 Codex 모델의 행동 테스트와 사내 Gateway 호환성은 이 패키지의 제작 환경에서 검증하지 않았습니다.
+테스트 계획은 `TESTS.md`를 참고하세요. 정적 검증은 `scripts/sync.sh --check`(레퍼런스 복사본 일치, 스킬 이름)뿐입니다. 실제 Codex 모델의 행동 테스트와 사내 Gateway 호환성은 이 패키지의 제작 환경에서 검증하지 않았습니다.

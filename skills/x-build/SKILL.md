@@ -15,7 +15,7 @@ description: Design or implement reproducible infrastructure and system provisio
 ## Procedure
 1. Establish desired topology, node/service roles, versions, workload, resource sizing inputs, security boundaries, availability and ownership. Identify dependency graph and deployment entry point.
 2. If analyzing existing automation, trace inventory, variables, modules/roles/tasks/templates/handlers, artifacts and service startup; explain effective state and possible ordering/partial-failure issues. Do not edit in analysis mode.
-3. If implementation explicitly requested, propose minimal changes consistent with repo conventions, pinned dependencies, idempotent operations, explicit target selection, failure handling, safe defaults and secret references (never secret values). Separate provisioning from configuration where useful.
+3. If implementation explicitly requested, invoking this skill with that request authorizes local file edits within the stated scope (not deploys, remote commands or production changes). Make minimal changes consistent with repo conventions, pinned dependencies, idempotent operations, explicit target selection, failure handling, safe defaults and secret references (never secret values). Separate provisioning from configuration where useful.
 4. Design tests: static syntax/render, disposable container or VM matching required capabilities, second-run idempotence, integration and staged canary. Explain limitations of check mode and container fidelity. Local file edits only within authorized scope; no live deployment by default.
 5. Produce rollout/recovery plan with prerequisites, health gates, stop criteria, ownership and post-build checks; consider re-run after partial failure and backup of stateful data. Report actual vs planned tests separately.
 ## Output
@@ -25,6 +25,9 @@ Topology, dependency order, implementation or analysis scope, file mapping, test
 Read only the relevant file(s) relative to this SKILL.md; do not load all by default. These are investigation checklists, not verified facts about the user’s environment or authorization to run commands. For unfamiliar domains, use the same workflow and version-matched authorized evidence.
 - `references/distributed-systems.md`
 - `references/hadoop.md`
+- `references/yarn.md`
+- `references/hive-metastore.md`
+- `references/hiveserver2.md`
 - `references/spark-sql.md`
 - `references/linux-network-jvm.md`
 - `references/ansible.md`

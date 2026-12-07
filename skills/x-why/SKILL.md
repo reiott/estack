@@ -25,6 +25,9 @@ Direct answer; documented rationale (or explicitly unavailable); technical ratio
 Read only the relevant file(s) relative to this SKILL.md; do not load all by default. These are investigation checklists, not verified facts about the user’s environment or authorization to run commands. For unfamiliar domains, use the same workflow and version-matched authorized evidence.
 - `references/distributed-systems.md`
 - `references/hadoop.md`
+- `references/yarn.md`
+- `references/hive-metastore.md`
+- `references/hiveserver2.md`
 - `references/spark-sql.md`
 - `references/linux-network-jvm.md`
 - `references/ansible.md`

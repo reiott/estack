@@ -19,12 +19,15 @@ description: Diagnose operational incidents and failures through scoped evidence
 4. Distinguish trigger, contributing factors, failure mechanism, root cause and unknowns. If not confirmed, say so. Propose bounded mitigation with owner, prerequisite, risk, stop criteria and recovery/rollback; do not execute by default.
 5. Define recovery using user-facing health and backlog/data correctness, not only process health. Outline monitoring, timeline, preventive actions and follow-up validation.
 ## Output
-Impact, timeline, hypothesis table (rank/evidence/check/interpretation), safest next action, recovery criteria, root-cause confidence and prevention. For pure investigation without an incident use `$x-investigate`.
+Lead with the safest next action and the single most discriminating check, then impact, timeline, hypothesis table (rank/evidence/check/interpretation), recovery criteria, root-cause confidence and prevention. For pure investigation without an incident use `$x-investigate`.
 
 ## Optional domain references
 Read only the relevant file(s) relative to this SKILL.md; do not load all by default. These are investigation checklists, not verified facts about the user’s environment or authorization to run commands. For unfamiliar domains, use the same workflow and version-matched authorized evidence.
 - `references/distributed-systems.md`
 - `references/hadoop.md`
+- `references/yarn.md`
+- `references/hive-metastore.md`
+- `references/hiveserver2.md`
 - `references/spark-sql.md`
 - `references/linux-network-jvm.md`
 - `references/ansible.md`
